@@ -3,7 +3,7 @@
 
 #include "camera.h"
 #include "mesh.h"
-
+// TODO make orientation linked to mesh and put map in shader
 class Renderer {
     private:
         unsigned int shaderProgram = 0;
@@ -11,13 +11,13 @@ class Renderer {
         unsigned int viewLoc;
         unsigned int projLoc;
         unsigned int modelLoc;
-        unsigned int shaderProgramLoc;
+        unsigned int orientationLoc;
         std::vector<Mesh*> meshes;
     public:
         void addMesh(Mesh* mesh);
         Renderer();
         ~Renderer();
-        void render(Camera& camera);
+        void render(Camera& camera, float deltaTime);
         void clear();
 };
 

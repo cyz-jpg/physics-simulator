@@ -11,6 +11,7 @@ class Camera {
         glm::vec3 up;
         glm::vec3 right;
         glm::vec3 lookAtPoint;
+        float aura; //render distance TODO
         bool lockMouse = false;
         bool ctrlPressed = false;
         double mouseX;

@@ -10,7 +10,6 @@ Camera::Camera(glm::vec3 startPosition, float startTheta, float startPhi)
 
 glm::mat4 Camera::getViewMatrix()
 {   
-    //always look at the origin
     return glm::lookAt(position, lookAtPoint, up);
 }
 
@@ -85,6 +84,7 @@ void Camera::mouseMoveCallback(GLFWwindow* window, double xpos, double ypos)
 
         theta += static_cast<float>(xoffset)*0.2f; // sensitivity
         phi -= static_cast<float>(yoffset)*0.2f; // sensitivity
+        phi = glm::clamp(phi, -89.0f, 89.0f); // Prevent flipping
 
         updateCameraVectors();
 

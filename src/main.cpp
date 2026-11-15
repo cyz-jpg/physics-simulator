@@ -42,26 +42,26 @@ int main(){
     // Each group of three vertices is one triangle.
     float pyramidVertices[] = {
         // Bottom
-        -0.5f, -0.5f, -0.5f,
-         0.5f, -0.5f,  0.5f,
-         0.5f, -0.5f, -0.5f,
-        -0.5f, -0.5f, -0.5f,
-        -0.5f, -0.5f,  0.5f,
-         0.5f, -0.5f,  0.5f,
+        -0.5f, 0.0f, -0.5f,
+         0.5f, 0.0f,  0.5f,
+         0.5f, 0.0f, -0.5f,
+        -0.5f, 0.0f, -0.5f,
+        -0.5f, 0.0f,  0.5f,
+         0.5f, 0.0f,  0.5f,
 
         // Sides
-        -0.5f, -0.5f, -0.5f,
-         0.5f, -0.5f, -0.5f,
-         0.0f,  0.5f,  0.0f,
-         0.5f, -0.5f, -0.5f,
-         0.5f, -0.5f,  0.5f,
-         0.0f,  0.5f,  0.0f,
-         0.5f, -0.5f,  0.5f,
-        -0.5f, -0.5f,  0.5f,
-         0.0f,  0.5f,  0.0f,
-        -0.5f, -0.5f,  0.5f,
-        -0.5f, -0.5f, -0.5f,
-         0.0f,  0.5f,  0.0f
+        -0.5f, 0.0f, -0.5f,
+         0.5f, 0.0f, -0.5f,
+         0.0f,  0.75f,  0.0f,
+         0.5f, 0.0f, -0.5f,
+         0.5f, 0.0f,  0.5f,
+         0.0f,  0.75f,  0.0f,
+         0.5f, 0.0f,  0.5f,
+        -0.5f, 0.0f,  0.5f,
+         0.0f,  0.75f,  0.0f,
+        -0.5f, 0.0f,  0.5f,
+        -0.5f, 0.0f, -0.5f,
+         0.0f,  0.75f,  0.0f
     };
     
     std::vector<glm::vec3> pyramidColors = {
@@ -88,15 +88,16 @@ int main(){
         glm::vec3(1.0f, 1.0f, 0.0f)
     };
 
-    for (auto &v : pyramidVertices) {
-        v += 0.0f;
-    }
-
     Mesh* pyramid = new Mesh(pyramidVertices, 18, pyramidColors);
+    for (auto &v : pyramidVertices) {
+        v = -v;
+    }
+    Mesh* pyramid2 = new Mesh(pyramidVertices, 18, pyramidColors);
 
     Renderer renderer;
 
     renderer.addMesh(pyramid);
+    renderer.addMesh(pyramid2);
 
     float deltaTime = 0.0f;
     float lastFrame = 0.0f;
@@ -121,7 +122,7 @@ int main(){
         camera.processInput(window, deltaTime);
 
         // Render scene
-        renderer.render(camera);
+        renderer.render(camera, deltaTime);
 
         glfwSwapBuffers(window);
         glfwPollEvents();

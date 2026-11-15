@@ -11,6 +11,7 @@ Renderer::Renderer()
     viewLoc = glGetUniformLocation(shaderProgram, "view");
     projLoc = glGetUniformLocation(shaderProgram, "projection");
     modelLoc = glGetUniformLocation(shaderProgram, "model");
+    orientationLoc = glGetUniformLocation(shaderProgram, "orientation");
 
     // VAO, VBO en EBO aanmaken
     glGenVertexArrays(1, &VAO);
@@ -36,8 +37,10 @@ Renderer::~Renderer()
     glDeleteProgram(shaderProgram);
 }
 
-void Renderer::render(Camera& camera)
-{
+void Renderer::render(Camera& camera, float deltaTime)
+{   static float rotationAngle = 0.0f;
+    rotationAngle += 120.0f * deltaTime;
+    rotationAngle = std::fmod(rotationAngle, 360.0f);
     glUseProgram(shaderProgram);
 
     glm::mat4 view = camera.getViewMatrix();
@@ -49,12 +52,14 @@ void Renderer::render(Camera& camera)
         100.0f
     );
 
+    glm::mat4 orientationMatrix = glm::rotate(glm::mat4(1.0f), glm::radians(rotationAngle), glm::vec3(0.0f, 1.0f, 0.0f)) * glm::rotate(glm::mat4(1.0f), glm::radians(rotationAngle),   glm::vec3(1.0f, 0.0f, 0.0f));
+
     glm::mat4 model = glm::mat4(1.0f);
 
     glUniformMatrix4fv(viewLoc, 1, GL_FALSE, glm::value_ptr(view));
     glUniformMatrix4fv(projLoc, 1, GL_FALSE, glm::value_ptr(projection));
     glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(model));
-
+    glUniformMatrix4fv(orientationLoc, 1, GL_FALSE, glm::value_ptr(orientationMatrix));
     for (auto& mesh : meshes)
     {
         mesh->render();
