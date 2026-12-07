@@ -1,15 +1,6 @@
 #include "mesh.h"
 
-Mesh::Mesh(const float* vertices, unsigned int vertexCount, glm::vec3 color)
-    : Mesh(
-        vertices,
-        vertexCount,
-        std::vector<glm::vec3>(vertexCount, color)
-    )
-{
-}
-
-Mesh::Mesh(
+void Mesh::init(
     const float* vertices,
     unsigned int vertexCount,
     const std::vector<glm::vec3>& vertexColors
@@ -72,15 +63,6 @@ Mesh::Mesh(
     );
 
     glEnableVertexAttribArray(1);
-
-    glBindVertexArray(0);
-}
-
-void Mesh::render() const
-{
-    glBindVertexArray(VAO);
-
-    glDrawArrays(GL_TRIANGLES, 0, vertexCount);
 
     glBindVertexArray(0);
 }

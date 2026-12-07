@@ -3,7 +3,8 @@
 #include "mesh.h"
 #include "camera.h"
 #include "renderer.h"
-
+#include "triangle.h"
+#include "square.h"
 std::string loadShader(const char* path);
 
 int main(){
@@ -88,16 +89,39 @@ int main(){
         glm::vec3(1.0f, 1.0f, 0.0f)
     };
 
-    Mesh* pyramid = new Mesh(pyramidVertices, 18, pyramidColors);
+    Renderer renderer;
+
+    for (int i = 0; i < pyramidColors.size()/3; ++i) {
+        Mesh* triangle = new Triangle();
+        triangle->init(&pyramidVertices[i * 9], 3, {pyramidColors[i * 3], pyramidColors[i * 3 + 1], pyramidColors[i * 3 + 2]});
+        renderer.addMesh(triangle);
+    }
+
     for (auto &v : pyramidVertices) {
         v = -v;
     }
-    Mesh* pyramid2 = new Mesh(pyramidVertices, 18, pyramidColors);
 
-    Renderer renderer;
+    for (int i = 0; i < pyramidColors.size()/3; ++i) {
+        Mesh* triangle = new Triangle();
+        triangle->init(&pyramidVertices[i * 9], 3, {pyramidColors[i * 3], pyramidColors[i * 3 + 1], pyramidColors[i * 3 + 2]});
+        renderer.addMesh(triangle);
+    }
 
-    renderer.addMesh(pyramid);
-    renderer.addMesh(pyramid2);
+    Mesh* square = new Square();
+    float squareVertices[] = {
+        -0.7f, 0.0f, -0.7f,
+         0.7f, 0.0f, -0.7f,
+         0.7f, 0.0f,  0.7f,
+        -0.7f, 0.0f,  0.7f
+    };
+    std::vector<glm::vec3> squareColors = {
+        glm::vec3(0.5f, 0.5f, 0.5f),
+        glm::vec3(0.5f, 0.5f, 0.5f),
+        glm::vec3(0.5f, 0.5f, 0.5f),
+        glm::vec3(0.5f, 0.5f, 0.5f)
+    };
+    square->init(squareVertices, 4, squareColors);
+    renderer.addMesh(square);
 
     float deltaTime = 0.0f;
     float lastFrame = 0.0f;
