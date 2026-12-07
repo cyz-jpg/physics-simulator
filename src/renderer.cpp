@@ -38,9 +38,7 @@ Renderer::~Renderer()
 }
 
 void Renderer::render(Camera& camera, float deltaTime)
-{   static float rotationAngle = 0.0f;
-    rotationAngle += 120.0f * deltaTime;
-    rotationAngle = std::fmod(rotationAngle, 360.0f);
+{   
     glUseProgram(shaderProgram);
 
     glm::mat4 view = camera.getViewMatrix();
@@ -52,7 +50,7 @@ void Renderer::render(Camera& camera, float deltaTime)
         100.0f
     );
 
-    glm::mat4 orientationMatrix = glm::rotate(glm::mat4(1.0f), glm::radians(rotationAngle), glm::vec3(0.0f, 1.0f, 0.0f)) * glm::rotate(glm::mat4(1.0f), glm::radians(rotationAngle),   glm::vec3(1.0f, 0.0f, 0.0f));
+    glm::mat4 orientationMatrix;
 
     glm::mat4 model = glm::mat4(1.0f);
 
@@ -62,6 +60,8 @@ void Renderer::render(Camera& camera, float deltaTime)
     glUniformMatrix4fv(orientationLoc, 1, GL_FALSE, glm::value_ptr(orientationMatrix));
     for (auto& mesh : meshes)
     {
+        orientationMatrix = mesh->orientation;
+        glUniformMatrix4fv(orientationLoc, 1, GL_FALSE, glm::value_ptr(orientationMatrix));
         mesh->render();
     }
 }
@@ -74,4 +74,12 @@ void Renderer::clear()
 void Renderer::addMesh(Mesh* mesh)
 {
     meshes.push_back(mesh);
+}
+
+void Renderer::step(float deltaTime)
+{
+    for (auto& mesh : meshes)
+    {
+        mesh->step(deltaTime);
+    }
 }

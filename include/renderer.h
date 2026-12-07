@@ -19,6 +19,7 @@ class Renderer {
         ~Renderer();
         void render(Camera& camera, float deltaTime);
         void clear();
+        void step(float deltaTime);
 };
 
 #endif

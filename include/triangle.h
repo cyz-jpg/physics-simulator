@@ -6,5 +6,6 @@ public:
     Triangle() = default;
     void render() const override;
     virtual void init(const float* vertices, unsigned int vertexCount, const std::vector<glm::vec3>& color) override;
+    virtual void step(float deltaTime) override;
 };
 #endif

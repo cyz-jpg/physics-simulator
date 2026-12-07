@@ -16,3 +16,8 @@ void Triangle::render() const
 
     glBindVertexArray(0);
 }
+
+void Triangle::step(float deltaTime)
+{
+    // TODO
+}

@@ -22,3 +22,11 @@ void Square::render() const
 
     glBindVertexArray(0);
 }
+
+void Square::step(float deltaTime)
+{
+    static float rotationAngle = 0.0f;
+    rotationAngle += 120.0f * deltaTime;
+    rotationAngle = std::fmod(rotationAngle, 360.0f);
+    Mesh::orientation = glm::rotate(glm::mat4(1.0f), glm::radians(rotationAngle), glm::vec3(0.0f, 1.0f, 0.0f)) * glm::rotate(glm::mat4(1.0f), glm::radians(rotationAngle),   glm::vec3(1.0f, 0.0f, 0.0f));
+}

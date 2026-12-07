@@ -9,10 +9,10 @@ protected:
     unsigned int VAO = 0;
     unsigned int VBO = 0;
     unsigned int vertexCount = 0;
-    glm::vec3 position = glm::vec3(0.0f, 0.0f, 0.0f); //TODO for movement
-    glm::vec3 orientation = glm::vec3(0.0f, 0.0f, 0.0f); //TODO for movement
-
 public:
+    virtual void step(float deltaTime) {}
+    glm::vec3 position = glm::vec3(0.0f, 0.0f, 0.0f); //TODO for movement
+    glm::mat4 orientation = glm::mat4(1.0f); //TODO for movement
     Mesh() = default;
     virtual void init(const float* vertices, unsigned int vertexCount, const std::vector<glm::vec3>& vertexColors);
     Mesh(

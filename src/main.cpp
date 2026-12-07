@@ -147,6 +147,7 @@ int main(){
 
         // Render scene
         renderer.render(camera, deltaTime);
+        renderer.step(deltaTime);
 
         glfwSwapBuffers(window);
         glfwPollEvents();
