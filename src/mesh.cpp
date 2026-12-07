@@ -3,7 +3,8 @@
 void Mesh::init(
     const float* vertices,
     unsigned int vertexCount,
-    const std::vector<glm::vec3>& vertexColors
+    const std::vector<glm::vec3>& vertexColors,
+    bool fill
 )
 {
     if (vertexColors.size() != vertexCount)

@@ -93,7 +93,7 @@ int main(){
 
     for (int i = 0; i < pyramidColors.size()/3; ++i) {
         Mesh* triangle = new Triangle();
-        triangle->init(&pyramidVertices[i * 9], 3, {pyramidColors[i * 3], pyramidColors[i * 3 + 1], pyramidColors[i * 3 + 2]});
+        triangle->init(&pyramidVertices[i * 9], 3, {pyramidColors[i * 3], pyramidColors[i * 3 + 1], pyramidColors[i * 3 + 2]},false);
         renderer.addMesh(triangle);
     }
 
@@ -103,7 +103,7 @@ int main(){
 
     for (int i = 0; i < pyramidColors.size()/3; ++i) {
         Mesh* triangle = new Triangle();
-        triangle->init(&pyramidVertices[i * 9], 3, {pyramidColors[i * 3], pyramidColors[i * 3 + 1], pyramidColors[i * 3 + 2]});
+        triangle->init(&pyramidVertices[i * 9], 3, {pyramidColors[i * 3], pyramidColors[i * 3 + 1], pyramidColors[i * 3 + 2]},false);
         renderer.addMesh(triangle);
     }
 
@@ -120,7 +120,7 @@ int main(){
         glm::vec3(0.5f, 0.5f, 0.5f),
         glm::vec3(0.5f, 0.5f, 0.5f)
     };
-    square->init(squareVertices, 4, squareColors);
+    square->init(squareVertices, 4, squareColors, false);
     renderer.addMesh(square);
 
     float deltaTime = 0.0f;
