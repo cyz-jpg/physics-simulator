@@ -22,10 +22,9 @@ Terrain::Terrain() {
         glm::vec3(1.0f, 1.0f, 1.0f)
     };
     
-    std::vector<Mesh*> meshes;
     Square* squareMesh = new Square();
     squareMesh->init(squareVertices, 4, squareColors);
-    meshes.push_back(squareMesh);
+    Meshgroup::meshes.push_back(squareMesh);
 }
 
 void Terrain::step(float deltaTime) {

@@ -2,9 +2,8 @@
 #define TERRAIN_H
 #include "renderer.h"
 #include "mesh.h"
-class Terrain: Mesh {
-    private:
-        std::vector<Mesh*> meshes;
+#include "meshgroup.h"
+class Terrain: Meshgroup {
     public:
         Terrain();
         virtual void render() const override;
