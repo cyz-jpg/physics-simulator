@@ -1,12 +1,14 @@
 #ifndef TERRAIN_H
 #define TERRAIN_H
-#include "renderer.h"
 #include "mesh.h"
-#include "meshgroup.h"
-class Terrain: Meshgroup {
+
+class Terrain : public Mesh {
+    private:
+        unsigned int indexBuffer = 0;
+        unsigned int indexCount = 0;
     public:
         Terrain();
-        virtual void render() const override;
-        virtual void step(float deltaTime) override;
+        ~Terrain() override;
+        virtual void render(unsigned int modelLoc, const glm::mat4& parentTransform = glm::mat4(1.0f)) const override;
 };
 #endif

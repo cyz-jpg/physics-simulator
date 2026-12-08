@@ -1,12 +1,13 @@
 #include "config.h"
 #include "shaders.h"
-#include "mesh.h"
 #include "camera.h"
 #include "renderer.h"
 #include "triangle.h"
 #include "square.h"
-std::string loadShader(const char* path);
-
+#include "terrain.h"
+#include <cstddef>
+#include <memory>
+#include <utility>
 int main(){
     std::cout << "Starting Physics Simulator..." << std::endl;
 
@@ -29,6 +30,8 @@ int main(){
 
     if (!gladLoadGL(reinterpret_cast<GLADloadfunc>(glfwGetProcAddress))) {
         std::cerr << "Failed to initialize GLAD" << std::endl;
+        glfwDestroyWindow(window);
+        glfwTerminate();
         return -1;
     }
 
@@ -89,25 +92,25 @@ int main(){
         glm::vec3(1.0f, 1.0f, 0.0f)
     };
 
-    Renderer renderer;
+    auto renderer = std::make_unique<Renderer>();
 
-    for (int i = 0; i < pyramidColors.size()/3; ++i) {
-        Mesh* triangle = new Triangle();
+    for (std::size_t i = 0; i < pyramidColors.size()/3; ++i) {
+        auto triangle = std::make_unique<Triangle>();
         triangle->init(&pyramidVertices[i * 9], 3, {pyramidColors[i * 3], pyramidColors[i * 3 + 1], pyramidColors[i * 3 + 2]},false);
-        renderer.addMesh(triangle);
+        renderer->addMesh(std::move(triangle));
     }
 
     for (auto &v : pyramidVertices) {
         v = -v;
     }
 
-    for (int i = 0; i < pyramidColors.size()/3; ++i) {
-        Mesh* triangle = new Triangle();
+    for (std::size_t i = 0; i < pyramidColors.size()/3; ++i) {
+        auto triangle = std::make_unique<Triangle>();
         triangle->init(&pyramidVertices[i * 9], 3, {pyramidColors[i * 3], pyramidColors[i * 3 + 1], pyramidColors[i * 3 + 2]},false);
-        renderer.addMesh(triangle);
+        renderer->addMesh(std::move(triangle));
     }
 
-    Mesh* square = new Square();
+    auto square = std::make_unique<Square>();
     float squareVertices[] = {
         -0.7f, 0.0f, -0.7f,
          0.7f, 0.0f, -0.7f,
@@ -121,7 +124,9 @@ int main(){
         glm::vec3(0.5f, 0.5f, 0.5f)
     };
     square->init(squareVertices, 4, squareColors, false);
-    renderer.addMesh(square);
+    renderer->addMesh(std::move(square));
+
+    renderer->addMesh(std::make_unique<Terrain>());
 
     float deltaTime = 0.0f;
     float lastFrame = 0.0f;
@@ -146,12 +151,14 @@ int main(){
         camera.processInput(window, deltaTime);
 
         // Render scene
-        renderer.render(camera, deltaTime);
-        renderer.step(deltaTime);
+        renderer->render(camera);
+        renderer->step(deltaTime);
 
         glfwSwapBuffers(window);
         glfwPollEvents();
     }
+
+    renderer.reset(); // Release GPU resources while the OpenGL context is still active.
 
     glfwDestroyWindow(window);
     glfwTerminate();

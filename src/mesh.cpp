@@ -4,7 +4,9 @@ void Mesh::init(
     const float* vertices,
     unsigned int vertexCount,
     const std::vector<glm::vec3>& vertexColors,
-    bool fill
+    bool fill,
+    glm::vec3 initialPosition,
+    glm::mat4 initialOrientation
 )
 {
     if (vertexColors.size() != vertexCount)
@@ -13,11 +15,18 @@ void Mesh::init(
             "Mesh vertex color count must match vertex count."
         );
     }
+    if (vertexCount > 0 && vertices == nullptr)
+    {
+        throw std::invalid_argument("Mesh vertex data must not be null.");
+    }
+    this->position = initialPosition;
+    this->orientation = initialOrientation;
+    this->fill = fill;
 
     this->vertexCount = vertexCount;
 
     std::vector<float> vertexData;
-    vertexData.reserve(vertexCount * 6);
+    vertexData.reserve(static_cast<std::size_t>(vertexCount) * 6);
 
     for (unsigned int i = 0; i < vertexCount; ++i)
     {

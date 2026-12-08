@@ -1,4 +1,5 @@
 #include "camera.h"
+#include <cmath>
 
 Camera::Camera(glm::vec3 startPosition, float startTheta, float startPhi)
     : position(startPosition), theta(startTheta), phi(startPhi),dragging(false), lookAtPoint(glm::vec3(0.0f, 0.0f, 0.0f))
@@ -29,16 +30,18 @@ void Camera::processInput(GLFWwindow* window, float deltaTime)
         ctrlPressed = false;
     }
     
-    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
+    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) {
         position += forward * deltaTime * 5.0f; // Move forward
-        lookAtPoint = position + forward;
-    if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
+    }
+    if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) {
         position -= forward * deltaTime * 5.0f; // Move backward
-        lookAtPoint = position + forward;
+    }
     if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
         position -= right * deltaTime * 5.0f; // Move left
     if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
         position += right * deltaTime * 5.0f; // Move right
+
+    lookAtPoint = position + forward;
 }
 
 void Camera::updateCameraVectors()
@@ -123,9 +126,4 @@ void Camera::initMouse(GLFWwindow* window)
     glfwSetMouseButtonCallback(window, Camera::mouseButtonCallbackStatic);
     glfwSetCursorPosCallback(window, Camera::mouseMoveCallbackStatic);
 
-}
-
-Camera::~Camera()
-{
-    // CLEANUP IF NEEDED
 }

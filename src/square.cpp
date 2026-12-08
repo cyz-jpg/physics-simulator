@@ -1,11 +1,15 @@
 #include "square.h"
+#include <cmath>
 
 // vertexCount is assumed to be 4 (if changed , check the constants)
 
-void Square::init(const float* vertices, unsigned int vertexCount, const std::vector<glm::vec3>& color, bool fill)
+void Square::init(const float* vertices, unsigned int vertexCount, const std::vector<glm::vec3>& color, bool fill, glm::vec3 initialPosition, glm::mat4 initialOrientation)
 {
     if(vertexCount != 4) {
         throw std::invalid_argument("Square must have exactly 4 vertices.");
+    }
+    if (color.size() != 4) {
+        throw std::invalid_argument("Square must have exactly 4 vertex colors.");
     }
     std::vector<glm::vec3> newColors = color;
 
@@ -17,14 +21,16 @@ void Square::init(const float* vertices, unsigned int vertexCount, const std::ve
 
         newColors.push_back(color[0]);
         newColors.push_back(color[2]);
-        Mesh::init(triangleVertices.data(), 6, newColors, fill);
+        Mesh::init(triangleVertices.data(), 6, newColors, fill, initialPosition, initialOrientation);
     } else {
-        Mesh::init(vertices, 4, newColors, fill);
+        Mesh::init(vertices, 4, newColors, fill, initialPosition, initialOrientation);
     }
 }
 
-void Square::render() const
+void Square::render(unsigned int modelLoc, const glm::mat4& parentTransform) const
 {
+    const glm::mat4 transform = parentTransform * getTransform();
+    glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(transform));
     glBindVertexArray(VAO);
     if (fill) {
         glDrawArrays(GL_TRIANGLES, 0, vertexCount);
@@ -37,7 +43,6 @@ void Square::render() const
 
 void Square::step(float deltaTime)
 {
-    static float rotationAngle = 0.0f;
     rotationAngle += 120.0f * deltaTime;
     rotationAngle = std::fmod(rotationAngle, 360.0f);
     Mesh::orientation = glm::rotate(glm::mat4(1.0f), glm::radians(rotationAngle), glm::vec3(0.0f, 1.0f, 0.0f)) * glm::rotate(glm::mat4(1.0f), glm::radians(rotationAngle),   glm::vec3(1.0f, 0.0f, 0.0f));
