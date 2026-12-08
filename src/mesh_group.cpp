@@ -11,9 +11,12 @@ void MeshGroup::addMesh(std::unique_ptr<Mesh> mesh)
 
 void MeshGroup::step(float deltaTime)
 {
-    // Child transforms are local, fixed parts of the composite. Only this
-    // group's transform changes while it moves as a whole.
     Mesh::step(deltaTime);
+    if (internalMovementEnabled) {
+        for (const auto& child : children) {
+            child->step(deltaTime);
+        }
+    }
 }
 
 void MeshGroup::render(unsigned int modelLoc, const glm::mat4& parentTransform) const

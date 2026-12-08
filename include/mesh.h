@@ -10,7 +10,7 @@ protected:
     unsigned int VBO = 0;
     unsigned int vertexCount = 0;
     bool fill = true;
-    glm::vec3 anchor = glm::vec3(0.0f);
+    glm::vec3 anchor = glm::vec3(0.0f); // relative position of the anchor point for rotation and scaling
     glm::mat4 getTransform() const {
         return glm::translate(glm::mat4(1.0f), position)
             * glm::translate(glm::mat4(1.0f), anchor)
